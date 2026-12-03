@@ -20,6 +20,5 @@ jobs:
           go-version-file: go.mod
           cache: true
       - run: ln -s "$PWD/.deps/observability" ../observability
-      - run: go work init . .deps/observability
       - run: go test ./...
       - run: go vet ./...
