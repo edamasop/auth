@@ -1,10 +1,9 @@
 FROM golang:1.26-alpine AS build
 WORKDIR /src
 COPY auth-service/ ./auth-service/
-COPY messaging/ ./messaging/
-COPY events/ ./events/
+COPY observability/ ./observability/
 RUN rm -f go.work go.work.sum \
-    && go work init ./auth-service ./messaging ./events \
+    && go work init ./auth-service ./observability \
     && go build -trimpath -ldflags="-s -w" -o /out/auth-service ./auth-service
 
 FROM alpine:3.22

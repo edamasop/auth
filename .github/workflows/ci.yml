@@ -13,12 +13,13 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          repository: edamasop/messaging
-          path: .deps/messaging
+          repository: edamasop/observability
+          path: .deps/observability
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
           cache: true
-      - run: go work init . .deps/messaging
+      - run: ln -s "$PWD/.deps/observability" ../observability
+      - run: go work init . .deps/observability
       - run: go test ./...
       - run: go vet ./...

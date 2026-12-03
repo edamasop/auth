@@ -15,8 +15,8 @@ import (
 	"github.com/edamasop/auth/internal/repository"
 	"github.com/edamasop/auth/internal/server"
 	"github.com/edamasop/auth/internal/service"
-	lokilog "github.com/edamasop/messaging/logging"
-	"github.com/edamasop/messaging/tracing"
+	lokilog "github.com/edamasop/observability/logging"
+	"github.com/edamasop/observability/tracing"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/sirupsen/logrus"
 )

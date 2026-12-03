@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/edamasop/auth/auth"
-	"github.com/edamasop/messaging/tracing"
+	"github.com/edamasop/observability/tracing"
 )
 
 type Probes struct {
