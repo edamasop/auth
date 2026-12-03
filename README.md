@@ -11,8 +11,8 @@ JWT authentication for the Edamsop platform.
 | `GET` | `/v1/auth/me` | bearer |
 | `GET` | `/health`, `/ready`, `/metrics` | public |
 
-Tokens are HS256 JWTs signed with `AUTH_JWT_SECRET`. Every other service
-verifies the same secret and reads the `uid`, `email` and `role` claims.
+Tokens are HS256 JWTs signed with `AUTH_JWT_SECRET`. Other services verify the
+same secret and read the `uid`, `email` and `role` claims.
 
 ## Observability
 
@@ -40,7 +40,7 @@ go build -o ../bin/auth-service .
 cd auth-service && ../bin/auth-service
 ```
 
-OpenAPI for the whole platform: [`openapi/edamsop.yaml`](openapi/edamsop.yaml).
+This service's API contract: [`openapi/openapi.yaml`](openapi/openapi.yaml).
 
 Run the service checks from this directory with `go test ./...` and
 `go vet ./...`. The repository workspace supplies the sibling `messaging`
