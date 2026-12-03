@@ -10,6 +10,8 @@ import (
 	"github.com/sirupsen/logrus"
 )
 
+const defaultTracingEndpoint = "http://172.24.241.67:4317"
+
 type Config struct {
 	Port        string
 	LogLevel    string
@@ -56,7 +58,7 @@ func Load() *Config {
 		JWTTTL:          ttl,
 		AdminEmail:      strings.ToLower(strings.TrimSpace(getEnv("AUTH_ADMIN_EMAIL", ""))),
 		AdminPassword:   getEnv("AUTH_ADMIN_PASSWORD", ""),
-		TracingEndpoint: getEnv("OTEL_EXPORTER_OTLP_ENDPOINT", ""),
+		TracingEndpoint: getEnv("OTEL_EXPORTER_OTLP_ENDPOINT", defaultTracingEndpoint),
 		Environment:     getEnv("ENVIRONMENT", "development"),
 		LokiURL:         getEnv("LOKI_URL", ""),
 	}

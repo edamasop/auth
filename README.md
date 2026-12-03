@@ -18,9 +18,9 @@ verifies the same secret and reads the `uid`, `email` and `role` claims.
 
 HTTP requests create OpenTelemetry server spans and accept W3C `traceparent`
 headers. PostgreSQL operations are traced as child spans. Set
-`OTEL_EXPORTER_OTLP_ENDPOINT` to an OTLP/gRPC collector such as Tempo
-(`http://tempo:4317`) to export traces; without it, the service still starts
-with tracing export disabled. `LOKI_URL` optionally enables structured log
+`OTEL_EXPORTER_OTLP_ENDPOINT` to an OTLP/gRPC collector. Local runs default to
+the project Tempo host (`http://172.24.241.67:4317`); Docker Compose overrides
+this with `http://tempo:4317`. `LOKI_URL` optionally enables structured log
 shipping. Both integrations are best effort and do not block startup.
 
 ## Roles
