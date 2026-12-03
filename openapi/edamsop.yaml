@@ -77,6 +77,7 @@ paths:
     post:
       tags: [orders]
       summary: Create an order for the authenticated customer
+      description: Repeating the same request with the same customer-scoped key replays the original response. Reusing that key with different order data returns 409.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -109,6 +110,28 @@ paths:
                 $ref: '#/components/schemas/Order'
         '404':
           description: Not found or not owned by the caller
+    put:
+      tags: [orders]
+      summary: Update an order (admin only)
+      parameters:
+        - $ref: '#/components/parameters/OrderID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderUpdate'
+      responses:
+        '200': { description: Updated }
+        '403': { description: Admin role required }
+    delete:
+      tags: [orders]
+      summary: Delete an order (admin only)
+      parameters:
+        - $ref: '#/components/parameters/OrderID'
+      responses:
+        '204': { description: Deleted }
+        '403': { description: Admin role required }
   /v1/orders/{id}/cancel:
     post:
       tags: [orders]
@@ -124,6 +147,7 @@ paths:
     post:
       tags: [payments]
       summary: Start a payment for an owned order
+      description: Repeating the same request with the same customer-scoped key replays the original response. Reusing that key with a different order returns 409.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -170,6 +194,7 @@ paths:
     post:
       tags: [payments]
       summary: Refund a successful payment
+      description: The current mock provider updates the local payment ledger and emits payment.refunded; no real funds are moved.
       parameters:
         - name: order_id
           in: path
@@ -312,6 +337,14 @@ components:
       type: object
       required: [order_number, currency, total_amount]
       properties:
+        order_number: { type: string }
+        currency: { type: string, example: KZT }
+        total_amount: { type: string, example: '1500.00' }
+    OrderUpdate:
+      type: object
+      required: [status, order_number, currency, total_amount]
+      properties:
+        status: { type: string, enum: [CREATED, PENDING, PAYMENT_FAILED, PAID, COMPLETED, CANCELLED] }
         order_number: { type: string }
         currency: { type: string, example: KZT }
         total_amount: { type: string, example: '1500.00' }
