@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/edamasop/auth/auth"
+	"github.com/edamasop/messaging/tracing"
 )
 
 type Probes struct {
@@ -49,5 +50,5 @@ func NewRouter(handler *AuthHandler, manager *auth.Manager, probes Probes) http.
 		_, _ = fmt.Fprintf(w, "auth_service_up 1\n")
 	})
 
-	return mux
+	return tracing.HTTPMiddleware("auth-service", mux)
 }

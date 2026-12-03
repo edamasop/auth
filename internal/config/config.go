@@ -20,6 +20,10 @@ type Config struct {
 
 	AdminEmail    string
 	AdminPassword string
+
+	TracingEndpoint string
+	Environment     string
+	LokiURL         string
 }
 
 func getEnv(key, fallback string) string {
@@ -45,13 +49,16 @@ func Load() *Config {
 	}
 
 	return &Config{
-		Port:          getEnv("PORT", "8084"),
-		LogLevel:      getEnv("LOGLEVEL", "info"),
-		PostgresDSN:   getEnv("POSTGRES_DSN", ""),
-		JWTSecret:     getEnv("AUTH_JWT_SECRET", "dev-jwt-secret-change-me"),
-		JWTTTL:        ttl,
-		AdminEmail:    strings.ToLower(strings.TrimSpace(getEnv("AUTH_ADMIN_EMAIL", ""))),
-		AdminPassword: getEnv("AUTH_ADMIN_PASSWORD", ""),
+		Port:            getEnv("PORT", "8084"),
+		LogLevel:        getEnv("LOGLEVEL", "info"),
+		PostgresDSN:     getEnv("POSTGRES_DSN", ""),
+		JWTSecret:       getEnv("AUTH_JWT_SECRET", "dev-jwt-secret-change-me"),
+		JWTTTL:          ttl,
+		AdminEmail:      strings.ToLower(strings.TrimSpace(getEnv("AUTH_ADMIN_EMAIL", ""))),
+		AdminPassword:   getEnv("AUTH_ADMIN_PASSWORD", ""),
+		TracingEndpoint: getEnv("OTEL_EXPORTER_OTLP_ENDPOINT", ""),
+		Environment:     getEnv("ENVIRONMENT", "development"),
+		LokiURL:         getEnv("LOKI_URL", ""),
 	}
 }
 

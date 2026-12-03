@@ -14,6 +14,15 @@ JWT authentication for the Edamsop platform.
 Tokens are HS256 JWTs signed with `AUTH_JWT_SECRET`. Every other service
 verifies the same secret and reads the `uid`, `email` and `role` claims.
 
+## Observability
+
+HTTP requests create OpenTelemetry server spans and accept W3C `traceparent`
+headers. PostgreSQL operations are traced as child spans. Set
+`OTEL_EXPORTER_OTLP_ENDPOINT` to an OTLP/gRPC collector such as Tempo
+(`http://tempo:4317`) to export traces; without it, the service still starts
+with tracing export disabled. `LOKI_URL` optionally enables structured log
+shipping. Both integrations are best effort and do not block startup.
+
 ## Roles
 
 - `customer` — default role at registration;
@@ -32,3 +41,7 @@ cd auth-service && ../bin/auth-service
 ```
 
 OpenAPI for the whole platform: [`openapi/edamsop.yaml`](openapi/edamsop.yaml).
+
+Run the service checks from this directory with `go test ./...` and
+`go vet ./...`. The repository workspace supplies the sibling `messaging`
+module used for shared tracing and logging.
